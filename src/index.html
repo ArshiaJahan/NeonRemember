@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEONREMEMBER</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="remember.css" />
+  <script type="module" src="remember.js" defer></script>
+</head>
+<body>
+  <!-- ═════════ Slim strip (collapsed) ═════════ -->
+  <div id="strip" class="frame panel textured brackets strip">
+    <div class="s-top" data-tauri-drag-region>
+      <img src="assets/icon_128.png" class="s-logo" alt="" onerror="this.style.display='none'" />
+    </div>
+    <button id="s-clock" class="s-clock" title="Open calendar (Ctrl+Alt+C)">
+      <span id="s-h" class="s-big mono">00</span>
+      <span class="s-colon"></span>
+      <span id="s-m" class="s-big mono">00</span>
+      <span id="s-s" class="s-sec mono">00</span>
+      <span id="s-ap" class="s-ap"></span>
+    </button>
+    <div class="s-date">
+      <div id="s-wd" class="s-wd">MON</div>
+      <div id="s-day" class="s-day mono">01</div>
+      <div id="s-mon" class="s-mon">JAN</div>
+    </div>
+    <div class="divider"></div>
+    <div id="s-world" class="s-world"></div>
+    <div id="s-next" class="s-next"></div>
+    <div class="s-btns">
+      <button id="s-note" class="btn s-btn" title="New sticky note (Ctrl+Alt+N)">
+        <svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M12 9v6M9 12h6"/></svg>
+      </button>
+      <button id="s-open" class="btn s-btn" title="Open panel">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═════════ Full panel (expanded) ═════════ -->
+  <div id="panel" class="frame panel textured brackets pnl hidden">
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="brand" data-tauri-drag-region>
+        <img src="assets/icon_128.png" class="logo" alt="" data-tauri-drag-region onerror="this.style.display='none'" />
+        <div class="wordmark" data-tauri-drag-region>NEON<span>REMEMBER</span></div>
+      </div>
+      <div class="hbtns">
+        <button id="p-note" class="x" title="New sticky note (Ctrl+Alt+N)">＋</button>
+        <button id="p-close" class="x" title="Collapse to strip (Ctrl+Alt+C)">›</button>
+      </div>
+    </header>
+
+    <main class="scroll">
+      <!-- Clock -->
+      <section class="clock-box box">
+        <div id="big-clock" class="big-clock"></div>
+        <div class="big-date"><span id="p-wd"></span> · <span id="p-date"></span> <span id="p-week" class="dim"></span></div>
+        <div id="p-world" class="world-row"></div>
+      </section>
+
+      <!-- Calendar -->
+      <section class="box cal-box">
+        <div class="cal-head">
+          <span class="tag">CALENDAR</span>
+          <span id="cal-title" class="cal-title"></span>
+          <div class="cal-nav">
+            <button id="cal-prev" class="btn sm">‹</button>
+            <button id="cal-today" class="btn sm">Today</button>
+            <button id="cal-next" class="btn sm">›</button>
+          </div>
+        </div>
+        <div id="cal" class="cal"></div>
+      </section>
+
+      <!-- Agenda -->
+      <section class="box">
+        <div class="sec-head">
+          <span class="tag">AGENDA</span>
+          <span id="ag-title" class="sec-title"></span>
+          <button id="ag-add" class="btn sm">＋ Event</button>
+        </div>
+        <div id="agenda" class="list"></div>
+      </section>
+
+      <!-- Tabs -->
+      <section class="box">
+        <div class="seg" id="tabs">
+          <button data-tab="alarms" class="on">Alarms</button>
+          <button data-tab="timers">Timers</button>
+          <button data-tab="notes">Notes</button>
+          <button data-tab="settings">⚙</button>
+        </div>
+
+        <div id="tab-alarms" class="tab on">
+          <div class="form-row">
+            <input id="al-time" type="time" value="07:00" />
+            <input id="al-label" type="text" placeholder="Label" />
+            <button id="al-add" class="btn primary sm">Add</button>
+          </div>
+          <div id="al-days" class="days"></div>
+          <div id="alarms" class="list"></div>
+        </div>
+
+        <div id="tab-timers" class="tab">
+          <div class="presets" id="tm-presets">
+            <button data-m="1" class="btn sm">1 min</button>
+            <button data-m="5" class="btn sm">5 min</button>
+            <button data-m="10" class="btn sm">10 min</button>
+            <button data-m="25" class="btn sm">25 min</button>
+            <button data-m="60" class="btn sm">1 h</button>
+          </div>
+          <div class="form-row">
+            <input id="tm-min" type="number" min="0" value="15" title="minutes" />
+            <span class="dim">min</span>
+            <input id="tm-sec" type="number" min="0" max="59" value="0" title="seconds" />
+            <span class="dim">s</span>
+            <input id="tm-label" type="text" placeholder="Label" />
+            <button id="tm-add" class="btn primary sm">Start</button>
+          </div>
+          <div id="timers" class="list"></div>
+        </div>
+
+        <div id="tab-notes" class="tab">
+          <div class="form-row">
+            <button id="nt-new" class="btn primary sm">＋ New sticky note</button>
+            <button id="nt-show" class="btn sm">Show all</button>
+            <button id="nt-hide" class="btn sm">Hide all</button>
+            <button id="nt-unghost" class="btn sm" title="Make click-through notes clickable again">Make clickable</button>
+          </div>
+          <div id="notes" class="list"></div>
+        </div>
+
+        <div id="tab-settings" class="tab">
+          <div class="set">
+            <label>Clock style</label>
+            <div class="seg" id="set-style"><button data-v="digital">Digital</button><button data-v="analog">Analog</button><button data-v="minimal">Minimal</button></div>
+          </div>
+          <div class="set"><label>Accent</label><div class="swatches" id="set-accent"></div></div>
+          <div class="set two">
+            <div><label>Hours</label><div class="seg" id="set-24"><button data-v="1">24 h</button><button data-v="0">12 h</button></div></div>
+            <div><label>Seconds</label><div class="seg" id="set-sec"><button data-v="1">Show</button><button data-v="0">Hide</button></div></div>
+          </div>
+          <div class="set two">
+            <div><label>Date format</label><div class="seg" id="set-date"><button data-v="dmy">D M Y</button><button data-v="mdy">M D Y</button><button data-v="ymd">Y M D</button></div></div>
+            <div><label>Week starts</label><div class="seg" id="set-week"><button data-v="1">Mon</button><button data-v="0">Sun</button></div></div>
+          </div>
+          <div class="set two">
+            <div><label>Week numbers</label><div class="seg" id="set-wn"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+            <div><label>Alert sound</label><div class="seg" id="set-sound"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+          </div>
+          <div class="set"><label>Start at login</label><div class="seg" id="set-auto"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+          <div class="set">
+            <label>World clocks</label>
+            <div class="form-row">
+              <select id="wc-zone"></select>
+              <input id="wc-label" type="text" placeholder="Label (optional)" />
+              <button id="wc-add" class="btn sm">Add</button>
+            </div>
+            <div id="wc-list" class="list"></div>
+          </div>
+          <div class="set">
+            <label>Calendar file (.ics)</label>
+            <div class="form-row">
+              <button id="ics-import" class="btn sm">Import .ics…</button>
+              <button id="ics-export" class="btn sm">Export .ics…</button>
+            </div>
+          </div>
+          <div class="set"><button id="quit" class="btn magenta sm">Quit NeonRemember</button></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Event editor -->
+    <div id="ev-modal" class="modal hidden">
+      <div class="modal-box panel brackets">
+        <div class="sec-head"><span class="tag">EVENT</span><span id="ev-mode" class="sec-title">New event</span></div>
+        <input id="ev-title" type="text" placeholder="Title" />
+        <div class="form-row">
+          <input id="ev-date" type="date" />
+          <label class="chk"><input id="ev-allday" type="checkbox" /> All day</label>
+        </div>
+        <div class="form-row" id="ev-times">
+          <input id="ev-time" type="time" value="09:00" />
+          <span class="dim">to</span>
+          <input id="ev-end" type="time" value="10:00" />
+        </div>
+        <div class="form-row">
+          <select id="ev-repeat">
+            <option value="none">Doesn't repeat</option><option value="daily">Every day</option><option value="weekly">Every week</option>
+            <option value="monthly">Every month</option><option value="yearly">Every year</option>
+          </select>
+          <select id="ev-remind">
+            <option value="">No reminder</option><option value="0">At start</option><option value="5">5 min before</option>
+            <option value="10">10 min before</option><option value="15">15 min before</option><option value="30">30 min before</option>
+            <option value="60">1 h before</option><option value="1440">1 day before</option>
+          </select>
+        </div>
+        <div class="swatches" id="ev-color"></div>
+        <textarea id="ev-notes" rows="3" placeholder="Notes"></textarea>
+        <div class="form-row end">
+          <button id="ev-del" class="btn magenta sm">Delete</button>
+          <span style="flex:1"></span>
+          <button id="ev-cancel" class="btn sm">Cancel</button>
+          <button id="ev-save" class="btn primary sm">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

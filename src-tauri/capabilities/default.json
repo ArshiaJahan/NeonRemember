@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "NEONREMEMBER windows: strip/panel, sticky notes, alert",
+  "windows": ["main", "alert", "note-*"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-start-resize-dragging",
+    "core:window:allow-close",
+    "dialog:default",
+    "opener:default"
+  ]
+}

@@ -1,0 +1,70 @@
+/* NEONREMEMBER sticky note: a small NEONCAP-style panel in the note's own neon colour. */
+html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; margin: 0; }
+.hidden { display: none !important; }
+.note {
+  --nc: #ffb020; --nglow: rgba(255,176,32,.55);
+  position: absolute; inset: 6px;
+  display: flex; flex-direction: column;
+  border: 1px solid var(--nc); border-radius: 6px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, color-mix(in srgb, var(--nc) 10%, #161c23), #07090c 85%),
+    url("assets/note_texture.png") center / cover;
+  box-shadow: 0 0 12px var(--nglow), inset 0 0 0 1px color-mix(in srgb, var(--nc) 20%, transparent), inset 0 0 18px color-mix(in srgb, var(--nc) 8%, transparent);
+  transition: opacity .2s;
+}
+.note::before, .note::after {
+  content: ""; position: absolute; width: 9px; height: 9px; border: 2px solid var(--nc); filter: drop-shadow(0 0 3px var(--nc)); pointer-events: none;
+}
+.note::before { top: -3px; left: -3px; border-right: none; border-bottom: none; }
+.note::after { bottom: -3px; right: -3px; border-left: none; border-top: none; }
+body.ghost .note { opacity: .55; }
+
+.nbar { display: flex; align-items: center; gap: 2px; height: 32px; padding: 0 4px 0 6px; cursor: grab; border-bottom: 1px solid color-mix(in srgb, var(--nc) 35%, transparent); flex: none; }
+body.collapsed .nbar { border-bottom: none; }
+.grip { color: var(--nc); font-size: 12px; letter-spacing: -2px; margin-right: 4px; text-shadow: 0 0 6px var(--nglow); }
+.ntitle {
+  flex: 1; min-width: 40px; background: none; border: none; outline: none; color: var(--nc);
+  font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 0 6px var(--nglow);
+}
+.nb {
+  width: 22px; height: 22px; padding: 0; background: none; border: 1px solid transparent; border-radius: 3px;
+  color: var(--text-dim); font-size: 11px; cursor: pointer; opacity: .65; font-family: var(--font-ui);
+}
+.nb:hover { opacity: 1; color: var(--nc); border-color: color-mix(in srgb, var(--nc) 50%, transparent); }
+.nb.on { opacity: 1; color: var(--nc); }
+.nb.close:hover { color: #ff2bd6; border-color: #ff2bd6; }
+.nb.wide { width: auto; padding: 0 8px; }
+.note:not(:hover) .nb { opacity: .25; }
+
+.pinrow, .colors { display: flex; gap: 6px; padding: 6px 8px; align-items: center; border-bottom: 1px solid color-mix(in srgb, var(--nc) 25%, transparent); }
+.pinrow input { background: #07090c; color: var(--text); border: 1px solid #36414d; border-radius: 3px; font-family: var(--font-mono); font-size: 11px; padding: 3px 5px; color-scheme: dark; }
+.colors button { width: 24px; height: 16px; border-radius: 3px; border: 1px solid #36414d; cursor: pointer; background: var(--c); box-shadow: 0 0 6px var(--c); }
+
+.nbody { flex: 1; min-height: 0; display: flex; padding: 6px 4px 6px 10px; }
+body.collapsed .nbody, body.collapsed .date-chip, body.collapsed .resize { display: none; }
+textarea {
+  flex: 1; resize: none; background: none; border: none; outline: none; color: var(--text);
+  font-family: var(--font-ui); font-size: 13.5px; line-height: 1.45; padding-right: 6px;
+}
+textarea::placeholder, .new-item::placeholder { color: color-mix(in srgb, var(--text-dim) 70%, transparent); }
+textarea::-webkit-scrollbar, .check::-webkit-scrollbar { width: 6px; }
+textarea::-webkit-scrollbar-thumb, .check::-webkit-scrollbar-thumb { background: #36414d; border-radius: 3px; }
+.check { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 3px; padding-right: 6px; }
+.ci { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text); }
+.ci .box {
+  width: 14px; height: 14px; flex: none; border: 1.5px solid var(--nc); border-radius: 3px; cursor: pointer; display: grid; place-items: center;
+  font-size: 10px; color: #07090c;
+}
+.ci.done .box { background: var(--nc); box-shadow: 0 0 6px var(--nglow); }
+.ci.done .txt { color: var(--text-dim); text-decoration: line-through; }
+.ci .txt { flex: 1; outline: none; min-width: 0; word-break: break-word; }
+.ci .rm { opacity: 0; background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 11px; }
+.ci:hover .rm { opacity: .8; }
+.new-item { background: none; border: none; border-bottom: 1px dashed #36414d; outline: none; color: var(--text); font-family: var(--font-ui); font-size: 12.5px; padding: 4px 0; margin-top: 2px; }
+.date-chip {
+  position: absolute; left: 10px; bottom: 6px; font-size: 9.5px; letter-spacing: .15em; color: var(--nc);
+  padding: 1px 6px; border: 1px solid color-mix(in srgb, var(--nc) 50%, transparent); border-radius: 3px; background: #07090c;
+}
+.resize { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, color-mix(in srgb, var(--nc) 70%, transparent) 50% 58%, transparent 58% 70%, color-mix(in srgb, var(--nc) 70%, transparent) 70% 78%, transparent 78%); }

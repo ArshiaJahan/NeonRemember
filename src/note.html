@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NEONREMEMBER note</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="note.css" />
+  <script type="module" src="note.js" defer></script>
+</head>
+<body>
+  <div id="note" class="note">
+    <header class="nbar" data-tauri-drag-region>
+      <span class="grip" data-tauri-drag-region>⋮⋮</span>
+      <input id="title" class="ntitle" value="Note" spellcheck="false" />
+      <button id="b-mode" class="nb" title="Switch text / checklist">☑</button>
+      <button id="b-color" class="nb" title="Change colour">◐</button>
+      <button id="b-pin" class="nb" title="Pin to a calendar date">📌</button>
+      <button id="b-ghost" class="nb" title="Ghost: click-through + translucent (undo from the panel or tray)">👻</button>
+      <button id="b-collapse" class="nb" title="Collapse / expand">▾</button>
+      <button id="b-close" class="nb close" title="Hide (keeps the note; reopen from the panel)">✕</button>
+    </header>
+    <div id="pinrow" class="pinrow hidden">
+      <input id="pin-date" type="date" />
+      <button id="pin-clear" class="nb wide">Unpin</button>
+    </div>
+    <div id="colors" class="colors hidden"></div>
+    <div class="nbody">
+      <textarea id="text" spellcheck="false" placeholder="Type a note…"></textarea>
+      <div id="check" class="check hidden">
+        <div id="items"></div>
+        <input id="new-item" class="new-item" placeholder="+ Add item, press Enter" />
+      </div>
+    </div>
+    <div id="date-chip" class="date-chip hidden"></div>
+    <div id="resize" class="resize" title="Resize"></div>
+  </div>
+</body>
+</html>

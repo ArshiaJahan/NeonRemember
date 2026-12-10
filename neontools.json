@@ -1,0 +1,19 @@
+{
+  "$schema": "https://github.com/ArshiaJahan/NeonTools/schemas/neontools-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "neonremember",
+  "name": "NEONREMEMBER",
+  "tagline": "Neon clock, calendar, alarms, timers and always-on-top sticky notes",
+  "version": "1.0.0",
+  "repo": "ArshiaJahan/NeonRemember",
+  "icon": "art/icon_256.png",
+  "kind": "sidebar",
+  "dock": "right",
+  "background": true,
+  "launch": {
+    "windows": { "asset": "NEONREMEMBER_{version}_x64-setup.exe", "installer": "nsis", "exe": "neonremember.exe" },
+    "macos": { "asset": "NEONREMEMBER_{version}_aarch64.dmg", "installer": "dmg", "app": "NEONREMEMBER.app" }
+  },
+  "permissions": ["autostart", "notifications:in-app", "data:local"],
+  "license": "GPL-3.0-or-later"
+}
