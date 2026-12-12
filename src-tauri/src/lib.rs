@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 mod data;
+mod neondock;
 mod sched;
 
 use data::{Alarm, Data, Event, Note, Settings, Timer};
@@ -13,7 +14,7 @@ use std::time::Duration;
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{
-    AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, PhysicalPosition, PhysicalSize, WebviewUrl,
+    AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize, WebviewUrl,
     WebviewWindowBuilder, WindowEvent,
 };
 use tauri_plugin_autostart::{MacosLauncher, ManagerExt};
@@ -57,12 +58,22 @@ fn dock_main(app: &AppHandle) {
     let Some(m) = mon else { return };
     let s = m.scale_factor();
     let wa = m.work_area();
-    let (wx, wy, ww, wh) = (wa.position.x as f64 / s, wa.position.y as f64 / s, wa.size.width as f64 / s, wa.size.height as f64 / s);
+    let wh = wa.size.height as f64 / s;
     let (lw, lh) = if expanded { (PANEL_W, (wh - 24.0).min(980.0)) } else { (STRIP_W, STRIP_H.min(wh - 24.0)) };
-    let x = wx + ww - lw;
-    let y = wy + (wh - lh) / 2.0;
-    let _ = w.set_size(LogicalSize::new(lw, lh));
-    let _ = w.set_position(LogicalPosition::new(x, y));
+    // NeonDock: bottom-right corner just above the taskbar, stacked with the other Neon corner
+    // panels (whichever opened first sits at the bottom)
+    let mon = [m.position().x, m.position().y, m.size().width as i32, m.size().height as i32];
+    let work = [wa.position.x, wa.position.y, wa.size.width as i32, wa.size.height as i32];
+    let (pw, ph) = ((lw * s).round() as i32, (lh * s).round() as i32);
+    // the strip may get shorter to stay stacked with the others (its contents zoom to fit)
+    let min_h = if expanded { ph } else { (380.0 * s) as i32 };
+    let [x, y, ph] = neondock::corner_slot(mon, work, pw, ph, min_h);
+    if w.outer_size().ok() != Some(PhysicalSize::new(pw as u32, ph as u32)) {
+        let _ = w.set_size(PhysicalSize::new(pw as u32, ph as u32));
+    }
+    if w.outer_position().ok() != Some(PhysicalPosition::new(x, y)) {
+        let _ = w.set_position(PhysicalPosition::new(x, y));
+    }
 }
 
 #[tauri::command(async)]
@@ -521,6 +532,7 @@ fn apply_autostart(app: &AppHandle, on: bool) {
 fn quit(app: AppHandle) {
     let d = st().lock().data.clone();
     data::save(&d);
+    neondock::shutdown();
     app.exit(0);
 }
 
@@ -603,6 +615,7 @@ pub fn run() {
                 (g.data.settings.autostart, g.data.notes.clone())
             };
             apply_autostart(&h, autostart);
+            neondock::start(&h, "neonremember", "main", neondock::Kind::Edge, Some(neondock::Edge::Corner), Some(dock_main));
             dock_main(&h);
             if let Some(w) = app.get_webview_window("main") {
                 let _ = w.show();

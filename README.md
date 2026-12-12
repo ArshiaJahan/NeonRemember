@@ -2,7 +2,7 @@
   <img src="art/logo_wordmark.png" alt="NEONREMEMBER" width="560" />
 </p>
 
-<p align="center"><b>A neon clock, calendar, alarms, timers and always-on-top sticky notes, in a slim strip on the right edge of your screen.</b><br/>
+<p align="center"><b>A neon clock, calendar, alarms, timers and always-on-top sticky notes, in a slim strip in the bottom-right corner of your screen.</b><br/>
 Part of <b>NeonTools</b>. Windows and macOS (Apple Silicon).</p>
 
 <p align="center"><img src="art/splash.png" alt="" width="860" /></p>
@@ -14,7 +14,7 @@ Part of <b>NeonTools</b>. Windows and macOS (Apple Silicon).</p>
 1. **Download** from [Releases](../../releases/latest):
    - **Windows:** run `NEONREMEMBER_<version>_x64-setup.exe`.
    - **macOS:** open `NEONREMEMBER_<version>_aarch64.dmg` and drag NEONREMEMBER to Applications.
-2. A slim **neon clock strip** appears on the right edge of your screen, showing your system time and date, extra time zones, and whatever is coming up next.
+2. A slim **neon clock strip** appears in the bottom-right corner, right above the taskbar, showing your system time and date, extra time zones, and whatever is coming up next.
 3. **Click the clock** (or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>) to open the full panel. Press **›** to fold it back into the strip.
 4. **New sticky note:** use the note button, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd>, or the tray icon.
 
@@ -47,6 +47,17 @@ Alarms, timers and event reminders open a pulsing **neon popup** on top of every
 
 ### Your data
 Everything is stored **locally** in one file: `%APPDATA%\NeonRemember\data.json` on Windows, `~/Library/Application Support/NeonRemember/data.json` on macOS. Nothing is sent online. Use **.ics export** for backups.
+
+## Works with the other Neon apps
+
+The NeonTools apps can see each other's windows and arrange themselves so they never overlap. Nothing needs setting up.
+
+- **NEONREMEMBER** and **NEONCAP** sit in the **bottom-right corner, right above the taskbar**, stacked on top of each other. Whichever you opened first sits at the bottom. Close one and the others slide down. If the screen is too short for both, the newer one gets a little shorter, or moves into a second column.
+- **NEONCLIPBOARD** docks to its edge right beside that corner stack.
+- **Big windows** (NEONTASKS, NEONWORKSPACE, NEONDISK) keep out of the space those panels use. The maximize button fills only the free area, and a window that had to shrink grows back when a panel closes. Drop one next to another Neon window and it snaps alongside.
+- If you have Windows' **Text size** setting enlarged, the narrow panels zoom their contents to fit instead of cutting text off.
+
+<p align="center"><img src="docs/img/neon-docking.png" alt="Neon apps docked together: corner stack, clipboard beside it, big window making room" width="980" /></p>
 
 ## NeonTools plugin
 NEONREMEMBER works standalone and is also a **NeonTools** plugin. [`neontools.json`](neontools.json) tells the NeonTools sidebar how to install and launch it from this repo's releases.

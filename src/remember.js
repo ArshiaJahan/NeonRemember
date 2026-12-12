@@ -385,3 +385,41 @@ document.body.classList.toggle("no-sec", !S().seconds);
 setMode(expanded);
 tick(true);
 setInterval(tick, 250);
+
+
+// ───────────── strip: fit to width ─────────────
+// Windows' "Text size" setting enlarges text but not the 104 px strip, so labels used to spill
+// past its edge. Measure the text scale and zoom the strip's contents just enough to fit.
+(function stripFit() {
+  const strip = $("strip");
+  const fit = document.createElement("div");
+  fit.className = "s-fit";
+  while (strip.firstChild) fit.appendChild(strip.firstChild);
+  strip.appendChild(fit);
+  const DESIGN_W = 104;
+  const textScale = () => {
+    const p = document.createElement("span");
+    p.style.cssText = "position:absolute;visibility:hidden;font-size:100px;line-height:1;white-space:nowrap";
+    p.textContent = "M";
+    document.body.appendChild(p);
+    const s = p.getBoundingClientRect().height / 100;
+    p.remove();
+    return Math.max(1, s);
+  };
+  const apply = () => {
+    if (strip.classList.contains("hidden")) return;
+    let z = Math.min(1, innerWidth / DESIGN_W / textScale());
+    fit.style.zoom = z;
+    for (let i = 0; i < 3; i++) {
+      const last = fit.lastElementChild, room = strip.clientHeight - 18;
+      const need = last ? last.getBoundingClientRect().bottom - fit.getBoundingClientRect().top : 0;
+      if (need <= room || need <= 0) break;
+      z = z * room / need;
+      fit.style.zoom = z;
+    }
+  };
+  window.addEventListener("resize", apply);
+  new MutationObserver(apply).observe(strip, { attributes: true, attributeFilter: ["class"] });
+  apply();
+  setTimeout(apply, 300);
+})();
