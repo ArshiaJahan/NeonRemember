@@ -68,12 +68,7 @@ fn dock_main(app: &AppHandle) {
     // the strip may get shorter to stay stacked with the others (its contents zoom to fit)
     let min_h = if expanded { ph } else { (380.0 * s) as i32 };
     let [x, y, ph] = neondock::corner_slot(mon, work, pw, ph, min_h);
-    if w.outer_size().ok() != Some(PhysicalSize::new(pw as u32, ph as u32)) {
-        let _ = w.set_size(PhysicalSize::new(pw as u32, ph as u32));
-    }
-    if w.outer_position().ok() != Some(PhysicalPosition::new(x, y)) {
-        let _ = w.set_position(PhysicalPosition::new(x, y));
-    }
+    neondock::put(&w, [x, y, pw, ph], work);
 }
 
 #[tauri::command(async)]
